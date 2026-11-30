@@ -7,3 +7,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # codeql-action/init and /analyze must stay on the same version; Dependabot
+    # treats them as separate dependencies, so ungrouped they open two PRs that
+    # each fail CodeQL against the other's old version and can't merge.
+    groups:
+      codeql:
+        patterns:
+          - "github/codeql-action/*"
